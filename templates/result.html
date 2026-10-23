@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 50px 40px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        .icon { font-size: 4rem; margin-bottom: 20px; }
+        h1 { font-size: 1.6rem; margin-bottom: 15px; }
+        .result-text {
+            font-size: 1.1rem;
+            padding: 15px 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            display: inline-block;
+        }
+        .ckd {
+            background: rgba(255, 75, 75, 0.15);
+            border: 1px solid rgba(255, 75, 75, 0.4);
+            color: #ff6b6b;
+        }
+        .not-ckd {
+            background: rgba(75, 255, 128, 0.15);
+            border: 1px solid rgba(75, 255, 128, 0.4);
+            color: #4bff80;
+        }
+        a {
+            display: inline-block;
+            padding: 12px 35px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(58, 123, 213, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        {% if prediction[0] == 1 %}
+            <div class="icon">⚠️</div>
+            <h1>Prediction Result</h1>
+            <div class="result-text ckd">
+                The patient is likely to have <strong>Chronic Kidney Disease</strong>.
+            </div>
+        {% else %}
+            <div class="icon">✅</div>
+            <h1>Prediction Result</h1>
+            <div class="result-text not-ckd">
+                The patient is <strong>not likely</strong> to have Chronic Kidney Disease.
+            </div>
+        {% endif %}
+        <br><br>
+        <a href="/">← Predict Again</a>
+    </div>
+</body>
+</html>
